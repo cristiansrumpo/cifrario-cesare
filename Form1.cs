@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.ConstrainedExecution;
@@ -52,31 +53,32 @@ namespace cifrario_cesare
 
         private void btn_n2_Click(object sender, EventArgs e)
         {
-            string testoCifrato = txt_n3.Text;
-            int chiave = 0;
+            chiave = 0;
+            frase = txt_n1.Text;
 
-            // 2. Converte il testo in un array di caratteri per poterlo elaborare
-            char[] buffer = testoCifrato.ToCharArray();
+            chiave = Convert.ToInt32(txt_n2.Text);
 
-            for (int i = 0; i < buffer.Length; i++)
+            char[] caratteri = frase.ToCharArray();
+
+            for (int i = 0; i < caratteri.Length; i++)
             {
-                char lettera = buffer[i];
+                char lettera = caratteri[i];
 
-                // Gestione lettere maiuscole
                 if (char.IsUpper(lettera))
                 {
-                    // Il +26 serve a gestire correttamente il calcolo quando si va all'indietro
-                    lettera = (char)(((lettera - 'A' - chiave + 26) % 26) + 'A');
+                    // Cambiato il + con il - prima di "chiave" per andare a ritroso
+                    lettera = (char)(((lettera - 'A' - chiave) % 26 + 26) % 26 + 'A');
                 }
-                // Gestione lettere minuscole
                 else if (char.IsLower(lettera))
                 {
-                    lettera = (char)(((lettera - 'a' - chiave + 26) % 26) + 'a');
+                    // Cambiato il + con il - prima di "chiave" per andare a ritroso
+                    lettera = (char)(((lettera - 'a' - chiave) % 26 + 26) % 26 + 'a');
                 }
 
-                buffer[i] = lettera;
+                caratteri[i] = lettera;
             }
-            lbl_n11.Text = new string(buffer);
+
+            lbl_n5.Text = new string(caratteri);
         }
 
     }
